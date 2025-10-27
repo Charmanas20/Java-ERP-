@@ -1,0 +1,120 @@
+
+CREATE DATABASE exams;
+
+USE exams;
+
+CREATE TABLE Employees 
+	(
+    	EmployeeID INT AUTO_INCREMENT PRIMARY KEY,
+    	FirstName VARCHAR(50), 
+    	LastName VARCHAR(50),
+    	FatherName VARCHAR(50),
+    	MotherName VARCHAR(50),
+    	AFM INT,
+    	AMKA INT,
+    	Address VARCHAR(50),
+	MaritalStatus BOOLEAN,
+    	ChildrenCount INT,
+    	EducationLevel VARCHAR(50),
+    	Position VARCHAR(50),
+    	Department VARCHAR(50)
+	);
+
+CREATE TABLE Emails
+	(
+    	EmailID INT,
+    	EmployeeID INT,
+    	Email VARCHAR(50),
+    	PRIMARY KEY (EmailID),
+    	CONSTRAINT EMAID FOREIGN KEY (EmployeeID) REFERENCES Employees(EmployeeID)
+	);
+
+CREATE TABLE EmployeePhones
+	(
+    	PhoneID INT,
+    	EmployeeID INT,
+    	PhoneNumber VARCHAR(50),
+	PRIMARY KEY (PhoneID),
+	CONSTRAINT EMPPHID FOREIGN KEY (EmployeeID) REFERENCES Employees(EmployeeID)
+	);
+
+CREATE TABLE Absences 
+	(
+    	AbsenceID INT,
+    	EmployeeID INT,
+    	AbsenceDate DATE,
+	Absence INT,
+    	PRIMARY KEY (AbsenceID),
+	CONSTRAINT ABSID FOREIGN KEY (EmployeeID) REFERENCES Employees(EmployeeID)
+	);
+
+CREATE TABLE VacationHistory 
+	(
+    	VaccationID INT,
+   	EmployeeID INT,
+    	VacationDate Date,
+    	VacationDays INT,
+	PRIMARY KEY (VaccationID),
+	CONSTRAINT VACHID FOREIGN KEY (EmployeeID) REFERENCES Employees(EmployeeID)
+   	);
+
+CREATE TABLE SickLeaveHistory
+	(
+   	SickLeaveID INT,
+    	EmployeeID INT,
+   	SickDate Date,
+   	SickDays INT,
+	PRIMARY KEY (SickLeaveID),
+	CONSTRAINT SCKHS FOREIGN KEY (EmployeeID) REFERENCES Employees(EmployeeID)
+   	);
+
+
+
+CREATE TABLE WorkHours
+	(
+    	WorkHourID INT,
+    	EmployeeID INT,
+    	WorkDate DATE,
+   	HoursWorked INT,
+	PRIMARY KEY (WorkHourID),
+    	CONSTRAINT WORHID FOREIGN KEY (EmployeeID) REFERENCES Employees(EmployeeID)
+	);
+
+
+CREATE TABLE HireHistory
+	(
+    	HireID INT,
+    	EmployeeID INT,
+    	HireDate DATE,
+    	EndDate DATE,
+	PRIMARY KEY (HireID),
+    	CONSTRAINT HRHID FOREIGN KEY (EmployeeID) REFERENCES Employees(EmployeeID)
+	);
+
+CREATE TABLE SalaryType 
+	(
+    	EmployeeID INT,
+    	SalaryType VARCHAR(50),
+	PRIMARY KEY (EmployeeID),
+    	CONSTRAINT SALTYID FOREIGN KEY (EmployeeID) REFERENCES Employees(EmployeeID)
+	);
+
+CREATE TABLE salaries
+	(
+	SalaryID INT,
+    	EmployeeID INT,
+	SalaryAmount INT,
+	EffectiveDate Date,
+    	PRIMARY KEY (SalaryID),
+	CONSTRAINT SALID FOREIGN KEY (EmployeeID) REFERENCES Employees(EmployeeID)
+	);
+
+CREATE TABLE AuthorizedUsers 
+	(
+    	UserID INT,
+    	EmployeeID INT,
+    	Username VARCHAR(50),
+    	Password VARCHAR(50),
+	PRIMARY KEY (UserID),
+    	CONSTRAINT AUTUSID FOREIGN KEY (EmployeeID) REFERENCES Employees(EmployeeID)
+	);
